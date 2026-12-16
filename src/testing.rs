@@ -23,6 +23,7 @@ pub fn configure() -> ApplicationBuilder {
             ("FEATURE_STORE", "memory"),
             ("HONEYPOT_SECONDS", "0"),
             ("INERTIA_SSR", "false"),
+            ("DEBUGBAR_ENABLED", "false"),
             ("INSIGHT_ENABLED", "false"),
             ("MAIL_MAILER", "log"),
             ("MEDIA_DISK", "public"),

@@ -1,9 +1,10 @@
 use crenspire_activitylog::{ActivityLogServiceProvider, RecordCauser};
 use crenspire_apitoken::{ApiTokenServiceProvider, TokenGuard};
 use crenspire_backup::BackupServiceProvider;
+use crenspire_debugbar::{DebugbarServiceProvider, RecordUser};
 use crenspire_honeypot::{HoneypotServiceProvider, ShareWithInertia};
 use crenspire_impersonate::ImpersonateServiceProvider;
-use crenspire_insight::InsightServiceProvider;
+use crenspire_insight::{InsightConfig, InsightServiceProvider};
 use crenspire_medialibrary::{Collection, Conversion, MediaConfig, MediaLibraryServiceProvider, ModelMedia};
 use crenspire_permission::{PermissionConfig, PermissionServiceProvider};
 use crenspire_settings::SettingsServiceProvider;
@@ -43,9 +44,18 @@ pub fn configure() -> ApplicationBuilder {
                     .allow(|request: &laravel::http::Request| request.extension::<InsightAccess>().is_some()),
             );
             providers.add(BackupServiceProvider::new());
+            // The debug toolbar at the bottom of each page, on while APP_DEBUG is true outside
+            // production.
+            providers.add(DebugbarServiceProvider::new());
             providers.add(SitemapServiceProvider::new().source(Urls::new(["/", "/login", "/register"])));
         })
         .with_config(|config, _| {
+            // The debugbar's toolbar reads its data from /_debugbar.
+            config
+                .section_mut::<InsightConfig>()
+                .ignore_paths
+                .push("/_debugbar/*".to_owned());
+
             config.section_mut::<PermissionConfig>().super_admin_role = Some(ROLE_SUPER_ADMIN.to_owned());
 
             // The starter kit registers the two-factor routes itself, with Inertia pages.
@@ -79,7 +89,8 @@ pub fn configure() -> ApplicationBuilder {
                 web.append(inertia::middleware(HandleInertiaRequests))
                     .append(ShareWithInertia)
                     .append(RecordCauser::<User>::new())
-                    .append(mark_insight_access);
+                    .append(mark_insight_access)
+                    .append(RecordUser::<User>::new());
             });
         })
 }

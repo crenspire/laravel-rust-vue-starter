@@ -1131,6 +1131,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "crenspire-debugbar"
+version = "0.1.0"
+source = "git+ssh://git@github.com/crenspire/laravel-rust-debugbar.git?branch=develop#93af5616461112993d3f01e5cb53aec0ecdcd017"
+dependencies = [
+ "axum",
+ "form_urlencoded",
+ "http-body",
+ "laravel-rust",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "crenspire-honeypot"
 version = "0.1.0"
 source = "git+ssh://git@github.com/crenspire/laravel-rust-honeypot.git?branch=develop#6699faec85a37044b411680d795396856cd76dfa"
@@ -2917,6 +2933,7 @@ dependencies = [
  "crenspire-activitylog",
  "crenspire-apitoken",
  "crenspire-backup",
+ "crenspire-debugbar",
  "crenspire-honeypot",
  "crenspire-impersonate",
  "crenspire-insight",

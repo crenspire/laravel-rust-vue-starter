@@ -23,6 +23,7 @@ tracing = "0.1"
 crenspire-activitylog = { git = "ssh://git@github.com/crenspire/laravel-rust-activitylog.git", branch = "develop" }
 crenspire-apitoken = { git = "ssh://git@github.com/crenspire/laravel-rust-apitoken.git", branch = "develop" }
 crenspire-backup = { git = "ssh://git@github.com/crenspire/laravel-rust-backup.git", branch = "develop" }
+crenspire-debugbar = { git = "ssh://git@github.com/crenspire/laravel-rust-debugbar.git", branch = "develop" }
 crenspire-honeypot = { git = "ssh://git@github.com/crenspire/laravel-rust-honeypot.git", branch = "develop" }
 crenspire-impersonate = { git = "ssh://git@github.com/crenspire/laravel-rust-impersonate.git", branch = "develop" }
 crenspire-insight = { git = "ssh://git@github.com/crenspire/laravel-rust-insight.git", branch = "develop" }
