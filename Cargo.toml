@@ -1,0 +1,40 @@
+[package]
+name = "laravel-rust-starter"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+
+# Keep `app` as the library name when renaming the package.
+[lib]
+name = "app"
+
+[dependencies]
+laravel-rust = { version = "0.3", features = ["database-postgres", "database-sqlite", "redis", "sqs"] }
+mimalloc = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["fs", "io-util", "macros"] }
+tracing = "0.1"
+
+# crenspire's packages. While their repositories are private, Cargo fetches them with your SSH key;
+# see the README.
+crenspire-activitylog = { git = "ssh://git@github.com/crenspire/laravel-rust-activitylog.git", branch = "develop" }
+crenspire-apitoken = { git = "ssh://git@github.com/crenspire/laravel-rust-apitoken.git", branch = "develop" }
+crenspire-backup = { git = "ssh://git@github.com/crenspire/laravel-rust-backup.git", branch = "develop" }
+crenspire-honeypot = { git = "ssh://git@github.com/crenspire/laravel-rust-honeypot.git", branch = "develop" }
+crenspire-impersonate = { git = "ssh://git@github.com/crenspire/laravel-rust-impersonate.git", branch = "develop" }
+crenspire-insight = { git = "ssh://git@github.com/crenspire/laravel-rust-insight.git", branch = "develop" }
+crenspire-medialibrary = { git = "ssh://git@github.com/crenspire/laravel-rust-medialibrary.git", branch = "develop" }
+crenspire-permission = { git = "ssh://git@github.com/crenspire/laravel-rust-permission.git", branch = "develop" }
+crenspire-settings = { git = "ssh://git@github.com/crenspire/laravel-rust-settings.git", branch = "develop" }
+crenspire-sitemap = { git = "ssh://git@github.com/crenspire/laravel-rust-sitemap.git", branch = "develop" }
+crenspire-twofactor = { git = "ssh://git@github.com/crenspire/laravel-rust-twofactor.git", branch = "develop" }
+
+# Line tables keep panic and backtrace locations while making builds faster and binaries smaller.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false

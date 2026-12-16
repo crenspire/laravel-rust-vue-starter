@@ -1,0 +1,5 @@
+include = [{ path = "config.local.toml", optional = true }]
+
+# Fetch git dependencies (crenspire's private repositories) with the system's git and SSH keys.
+[net]
+git-fetch-with-cli = true
